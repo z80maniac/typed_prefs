@@ -1,0 +1,15 @@
+targets:
+  $default:
+    builders:
+      typed_prefs:
+        enabled: true
+
+builders:
+  typed_prefs:
+    target: ":typed_prefs"
+    import: "package:typed_prefs/builder.dart"
+    builder_factories: ["typedPrefsBuilderFactory"]
+    build_extensions: {".dart": [".typed_prefs.g.part"]}
+    auto_apply: dependents
+    build_to: cache
+    applies_builders: ["source_gen|combining_builder"]

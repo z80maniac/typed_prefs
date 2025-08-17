@@ -1,0 +1,6 @@
+.*
+!.gitignore
+!.metadata
+/pubspec.lock
+*.iml
+*.g.dart

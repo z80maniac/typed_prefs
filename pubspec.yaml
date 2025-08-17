@@ -1,0 +1,21 @@
+name: typed_prefs
+description: 'Typed Prefs'
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+  flutter: ^3.35.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  analyzer: ^7.7.0
+  build: ^3.0.2
+  shared_preferences: ^2.5.3
+  source_gen: ^3.1.0
+
+dev_dependencies:
+  build_runner: ^2.7.0
+  lints: ^6.0.0
