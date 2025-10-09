@@ -2,7 +2,7 @@
 
 import 'dart:convert';
 
-import 'package:analyzer/dart/element/element2.dart';
+import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:build/build.dart';
 import 'package:source_gen/source_gen.dart';
@@ -20,10 +20,10 @@ class TypedPrefsGenerator extends GeneratorForAnnotation<TypedPrefs> {
 
   @override
   generateForAnnotatedElement(element, annotation, buildStep) {
-    if(element is! ClassElement2)
+    if(element is! ClassElement)
       throw Exception('@TypedPrefs can only be applied to classes');
 
-    var className = element.name3;
+    var className = element.name;
     var mainLines = <String>[];
     var defaultsLines = <String>[];
     var notifierLines = <String>[];
@@ -92,15 +92,15 @@ class TypedPrefsGenerator extends GeneratorForAnnotation<TypedPrefs> {
       if(type == null) {
         throw Exception('$fieldName has unsupported type');
       }
-      var el = type.element3;
+      var el = type.element;
       if(el == null) {
         throw Exception('$fieldName has unsupported type');
       }
-      var typeName = el.name3;
+      var typeName = el.name;
 
-      if(type.isDartCoreList && el is ClassElement2 && type is InterfaceType) {
+      if(type.isDartCoreList && el is ClassElement && type is InterfaceType) {
         var listType = type.typeArguments.first;
-        var listTypeName = listType.element3?.name3;
+        var listTypeName = listType.element?.name;
         if(listTypeName == null || !listType.isDartCoreString)
           throw Exception('$fieldName has unsupported list type: $listTypeName (only List<String> is supported)');
         var defaultVal = val.toListValue()!.map((v) => v.toStringValue()!).toList();
@@ -108,8 +108,8 @@ class TypedPrefsGenerator extends GeneratorForAnnotation<TypedPrefs> {
         continue;
       }
 
-      if(el is EnumElement2) {
-        var valName = val.variable2?.name3;
+      if(el is EnumElement) {
+        var valName = val.variable?.name;
         if(valName == null)
           throw Exception('$fieldName has undefined value name');
         var defaultVal = '$typeName.$valName';
